@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 载体固定在 Type，离散整数在其中。空载体上的全称结论无点可检。原猜想若按通常约定只谈非空拟群，整数见证仍属其题域。",
+      "clause": "topological-carrier-and-multiplication",
+      "conclusion": "取固定 a 后，映射 x ↦ mul a x 是联合连续乘法与 x ↦ (a,x) 的复合，因而连续且博雷尔可测，供后文定义推前。",
+      "definitions": "T2Space 表达 Hausdorff 性，LocallyCompactSpace 表达局部紧性。连续性是乘积拓扑上从 Q × Q 到 Q 的联合连续性。BorelSpace 将可测结构与拓扑生成的博雷尔 σ 代数相等同。",
+      "dependencies": "使用 Mathlib 的拓扑、积拓扑、局部紧性以及 BorelSpace 接口。",
+      "hypotheses": "原文定义 1、2 给出拟群运算与连续性，猜想 1 加入局部紧性。唯一可解及除法连续性由后两项精确给出。",
+      "nonvacuity": "离散整数是局部紧 Hausdorff 空间，单点是紧邻域，每个子集都可测，整数加法在离散乘积上连续。",
+      "quantifiers": "全称量化载体 Q、相应的拓扑与博雷尔可测结构，以及任意二元运算 mul。Hausdorff 和局部紧性由类型类前提提供。",
+      "scope_and_credit": "README 第 13 行开头和 Target 第 4 至 6 行逐字命中。拓扑拟群定义和局部紧性分别取自 Inoué 第 2 节定义 1、2 及第 11 节猜想 1。https://arxiv.org/pdf/2603.06174v2#page=4 https://arxiv.org/pdf/2603.06174v2#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "给定的平移可以在没有预设单位元的情况下可逆。两条逆律覆盖全部输入及输出。",
+      "clause": "continuous-left-division",
+      "conclusion": "由这两条逆律和乘除法连续性，每个 Lₐ 都是同胚。",
+      "definitions": "leftDivide a b 是 ax=b 的解，固定 a 时它给出左平移 Lₐ 的逆。",
+      "dependencies": "只用乘法、函数连续性和两侧逆律。",
+      "hypotheses": "第一条逆律直接给出解。若 x 满足 mul a x=b，第二条逆律给出 x=leftDivide a (mul a x)=leftDivide a b。反向由唯一解定义函数，代入 b 和 mul a b 即得两条逆律。联合连续性正是解随 (a,b) 连续。",
+      "nonvacuity": "离散整数上取 leftDivide a b=b−a。a+(b−a)=b 和 (a+b)−a=b 同时成立。",
+      "quantifiers": "每个已给定的运算须存在同一个二元函数 leftDivide。两条逆律各自对所有 a,b ∈ Q 成立。",
+      "scope_and_credit": "README 第 13 行唯一可解句与 Target 第 7 至 10 行逐字命中。此项对应 Inoué 定义 1、2 的 ax=b 及左除连续性。https://arxiv.org/pdf/2603.06174v2#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "通用运算允许左右除法给出不同值。整数加法的交换性使两种除法可以用同一个表达式。",
+      "clause": "continuous-right-division",
+      "conclusion": "固定 a 后，右平移 x ↦ mul x a 及其逆都连续。两个等式中的固定右因子都是 a。",
+      "definitions": "rightDivide a b 以右因子 a 为第一个参数，以目标值 b 为第二个参数，返回 ya=b 的解。",
+      "dependencies": "使用乘法、乘积拓扑及两条关于右平移的逆律。",
+      "hypotheses": "第一条逆律给出解。若 mul y a=b，第二条给出 y=rightDivide a (mul y a)=rightDivide a b。反向由唯一解定义 rightDivide，同时得到两条逆律，解对参数的联合连续性给出所要求的连续性。",
+      "nonvacuity": "离散整数上取 rightDivide a b=b−a。(b−a)+a=b 且 (b+a)−a=b。",
+      "quantifiers": "每个已给定的运算须存在同一个二元函数 rightDivide。两条逆律均全称量化 a,b ∈ Q。",
+      "scope_and_credit": "README 第 13 行唯一可解句与 Target 第 11 至 14 行逐字命中。此项对应 Inoué 定义 1、2 的 ya=b 及右除连续性。https://arxiv.org/pdf/2603.06174v2#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "关联运算下两侧都是依次相乘的 x,y,z,y。拟群运算的一般情形仍须直接满足此前提。",
+      "clause": "moufang-n1",
+      "conclusion": "Lean 保留 (N1) 的重复右因子和两侧结合方式。",
+      "definitions": "左式依次算 xy、(xy)z、((xy)z)y。右式依次算 zy、y(zy)、x(y(zy))。这也是 Rᵧ ∘ Lₓᵧ = Lₓ ∘ Lᵧ ∘ Rᵧ 在 z 处的取值等式。",
+      "dependencies": "使用给定二元运算和等式。固定上游把同一等式定义为 MoufangN1。",
+      "hypotheses": "前提直接使用任意给定的 mul 和原文括号次序。",
+      "nonvacuity": "整数加法仅用结合律就满足此恒等式。",
+      "quantifiers": "x,y,z 各自遍历 Q，同一个 y 出现在多处。",
+      "scope_and_credit": "README 第 13 行恒等式句与 Target 第 15 行逐字命中。原式见 Inoué 第 3 节第 5 页，猜想 1 于第 16 页引用它。https://arxiv.org/pdf/2603.06174v2#page=5 https://arxiv.org/pdf/2603.06174v2#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零测度对任意正 j 都满足比例律。离散整数见证的单点质量有限，总质量无穷，零点质量为一，因此排除零测度后依旧得到反例。",
+      "clause": "regular-borel-measure",
+      "conclusion": "对连续左平移可形成 μ 的博雷尔推前。若再要求正的有限总质量，对全空间应用推前律并消去总质量即可推出 j(a)=1。",
+      "definitions": "Measure Q 采用载体的可测结构，Target 第 5 行 BorelSpace 将它固定为博雷尔结构。μ.Regular 体现 Mathlib 的正则测度条件，包括紧集上有限以及外正则和相应的内正则性。",
+      "dependencies": "上游用加权 Dirac 测度和式表达 μ，再由有限单点质量得局部有限性，最后调用 Mathlib 的 σ 紧空间正则性定理。https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L74-L92",
+      "hypotheses": "原文定义 4 的正则博雷尔条件与第 16 页给定一个拟不变测度的措辞一起，要求结论适用于任一满足条件的见证。定义 4 与冻结 Target 的字面条件允许 μ=0。",
+      "nonvacuity": "在离散整数上取 μ(E)=∑_{n∈E}2ⁿ。紧集有限，质量有限。每个集合本身为开集，故外正则。其质量是所含有限集质量的上确界，故具内正则性。",
+      "quantifiers": "对每个符合前述条件的 Q 和 mul，全称量化每个给定的测度 μ，再以 μ.Regular 为前提。",
+      "scope_and_credit": "README 第 13 行测度句与 Target 第 16 行逐字命中。正则博雷尔条件取自 Inoué 定义 4，整数见证的正则性来自 Trureturing 固定证明。https://arxiv.org/pdf/2603.06174v2#page=7 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L87",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限正实数可以小于一，且 ENNReal.ofReal 保留二分之一和一的区别。",
+      "clause": "positive-left-scalar",
+      "conclusion": "冻结版量化的是每个能实现左推前比例律的 j。论文第 12 节的乘性是另有假设的结果。",
+      "definitions": "取值于正实数的函数等价于取实值并逐点有 0 < j a。正值可由 ENNReal.ofReal 保值地嵌入测度的非负扩展实数标量。",
+      "dependencies": "使用实数及其严格序，随后使用 ENNReal.ofReal 做标量转换。",
+      "hypotheses": "定义 4 的逐平移正比例因子组成 j，接下来的比例律把同一个 j 与给定 μ 联系起来。",
+      "nonvacuity": "在整数见证中 j(a)=2^(−a) 对每个整数 a 都严格为正，j(1)=1/2。",
+      "quantifiers": "对每个给定的 μ，全称量化 j : Q → ℝ。正性对每个 a 单独成立。",
+      "scope_and_credit": "README 第 13 行的正实数值域与 Target 第 17 行逐字命中。正值来自 Inoué 定义 4，整数指数函数来自 Trureturing 固定证明。https://arxiv.org/pdf/2603.06174v2#page=7 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L77-L80",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 a=b=1 时，推前质量为一，原质量为二，所以比例为二分之一。整数加法交换，右推前也满足同一个比例律。",
+      "clause": "left-pushforward-scaling",
+      "conclusion": "在整数例中 Lₐ⁻¹({b})={b−a}，推前给 {b} 的质量为 2^(b−a)=2^(−a)·2ᵇ。任一集合是可数个互不交单点的并，故等式成立于所有可测集。",
+      "definitions": "mul a 部分应用后是 x ↦ ax。Measure.map 是沿这个映射推前，右侧是由 j(a) 缩放的原测度。",
+      "dependencies": "固定证明先用单点外延性与逆像计算建立右推前，再由加法交换得出左推前。https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L94-L121",
+      "hypotheses": "乘法的联合连续性和 BorelSpace 使每个 mul a 可测，因而可用逆像公式计算推前。目标在此处采用定义 4 的左平移律。定义 5 在同一测度上另外要求右平移律。",
+      "nonvacuity": "μ({0})=1 保证推前等式涉及非零测度。每个单点质量都有限且为正。",
+      "quantifiers": "固定 μ 和 j，对每个 a ∈ Q 要求一个测度等式。等式蕴含对每个博雷尔集 E，μ(Lₐ⁻¹(E))=j(a)μ(E)。",
+      "scope_and_credit": "README 第 13 行最后两句与 Target 第 18 行逐字命中。Inoué 第 7 至 8 页定义了推前方向，整数实例的等式归功于固定 Trureturing 声明。https://arxiv.org/pdf/2603.06174v2#page=7 https://arxiv.org/pdf/2603.06174v2#page=8 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L94",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整数见证满足 j(0)=1 且 j(a+b)=j(a)j(b)，故单位元归一化与乘性均与该反例相容。它还满足双侧比例律。",
+      "clause": "pointwise-collapse",
+      "conclusion": "取离散整数、加法、μ({n})=2ⁿ 和 j(a)=2^(−a)。此前各项验证全部前提，a=1 时 j(a)=1/2，得到对原猜想和冻结命题的否证。",
+      "definitions": "j ≡ 1 展开为 ∀ a，j(a)=1。配合推前律，这会使给定 μ 在每次左平移下保持不变。",
+      "dependencies": "Solution.lean 第 5 至 12 行把冻结命题假设应用于上游 claim 的参数，将 IsTopologicalQuasigroup 拆成三个前提并展开 MoufangN1，再用 result : ¬ claim 导出矛盾。这是固定文本的静态接口核对。https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L32-L56 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L111-L124",
+      "hypotheses": "结论承接第 4 至 18 行的拓扑、拟群、(N1)、测度正则、正值与推前律条件。由整数反例满足整个前件，可直接否定结论。",
+      "nonvacuity": "同一个载体也有普通计数测度和常数一的比例函数，说明取哪个给定测度及比例函数会影响结论。",
+      "quantifiers": "所有前提成立后，结论仍对所有 a ∈ Q 逐点量化。其否证只需要一个合格的 Q、mul、μ、j 及一个点。",
+      "scope_and_credit": "README 第 5 行问句与 Target 第 19 行逐字命中。猜想归 Takao Inoué，固定的整数加权测度 Lean 否证归 Trureturing。https://arxiv.org/pdf/2603.06174v2#page=16 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/Blueprint/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.md#L19-L39",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "208b52ddd7f8fc31eeb68b3399a36641e7fbe0e859defd2108f95ad1e8af67be",
+  "repository": "lean4human/L4H-20261214-160225-1400-InoueModularCollapseConjecture",
+  "reviewer_operation": "site-review-BgB_xkBlL6y5t36caNlaAZ9larGJWYCNVBF8t3Z0DMg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-160225-1400-InoueModularCollapseConjecture 和修订 1 见登记回执。冻结审查回执的 sourceRevision 为 4fdc19d072cc27b3538c32bf98c8edd1dd266a5d，目标 SHA-256 为 24d8bbc091833cf85f70c46070ff60092461491ea86d50d239d8de4e2c4c13f7。README 第 1、5、9、13 行的标题、题面、来源和假设与登记文本及业务原稿逐字相符。登记和原稿的双语标题、陈述、出处和假设相符，登记加列学科元数据。冻结 Target 与实施 Target、登记及业务原稿解码后的 Lean 文本逐字节相同，含末尾换行。原始 PDF 与提取文本的 SHA-256 分别与 identity.json 和原实施证据相符。三个固定 Trureturing 快照、业务请求与配套解答的摘要均吻合，题目档案的 Git blob 也吻合。\n\nPDF 首页列作者 Takao Inoué 和日期 2026 年 3 月 11 日，页眉记 arXiv:2603.06174v2。第 16 页第 11 节猜想 1 的原文合并换行后为 “Conjecture 1 (Modular Collapse Conjecture). Let Q be a locally compact Hausdorff topological quasigroup satisfying the Moufang-type identity (N 1). Assume that Q admits a quasi-invariant measure with modular cocycle j. Then the cocycle collapses: j ≡ 1.” 第 4 页定义 1、2 展开左右唯一可解和三种连续性，第 5 页确认 (N1) 的括号和全称域，第 7 至 8 页定义 4 及其推前公式给出正则博雷尔测度、正实比例函数和左平移逆像。原文设已有一个带 j 的拟不变测度，冻结版使这一见证的 μ 和 j 全称量化后进入条件蕴含。第 14 节问题 1 另问哪些附加条件能令乘性余循环平凡，问题 2 另问测度存在条件。第 12 节定理 3 给出双侧比例前提下的乘性，第 13 节引理 2 只归一化单位元处的值。冻结版登记第 11 节猜想 1。https://arxiv.org/pdf/2603.06174v2#page=1 https://arxiv.org/pdf/2603.06174v2#page=4 https://arxiv.org/pdf/2603.06174v2#page=5 https://arxiv.org/pdf/2603.06174v2#page=7 https://arxiv.org/pdf/2603.06174v2#page=8 https://arxiv.org/pdf/2603.06174v2#page=16 https://arxiv.org/pdf/2603.06174v2#page=17 https://arxiv.org/pdf/2603.06174v2#page=19 https://arxiv.org/pdf/2603.06174v2#page=20\n\n第 15 节概述的研究框架使用左、右比例律，第 11 节猜想的拟不变测度由冻结版按第 4 节定义 4 展开。第 4 节定义 5 的双侧读法也被同一个非零整数反例否定，因为左右平移相同。原文定义 4 字面允许零测度，定理 3 则明确要求非零。冻结版沿用定义 4 的字面前提，即使附加非零条件，整数见证也有 μ({0})=1。https://arxiv.org/pdf/2603.06174v2#page=7 https://arxiv.org/pdf/2603.06174v2#page=8 https://arxiv.org/pdf/2603.06174v2#page=16 https://arxiv.org/pdf/2603.06174v2#page=17 https://arxiv.org/pdf/2603.06174v2#page=20 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L74-L124\n\n登记的 authors 与 original-conjecture 引文提出者都写 Takao Inoué，与 PDF 首页一致。登记的定义引文定位定义 4，仿射群引文定位第 9 节。Inoué 在第 14 至 15 页算出按 g=(α,β) 右平移所得的左哈尔测度推前为 αλ。题目档案记录用求逆 i 承接该计算。由于 L_g ∘ i=i ∘ R_{g⁻¹}，求逆推前测度的左比例是 α⁻¹，而右比例由 λ 的左不变性为一，故 g=(2,0) 给出二分之一。登记 prior-solution 指向 Trureturing 的 result，Blueprint 第 19 至 39 行记录用离散整数加权测度的否证及 std3 标记。归功限于固定文献中的提问、原论文计算、由计算导出的反例与仓库中的 Lean 形式化。题目档案把整数见证的外部发表优先权记为未核实。配套 Solution.lean 将冻结命题假设转接至上游 claim，接口与否证方向经静态核对。https://arxiv.org/pdf/2603.06174v2#page=1 https://arxiv.org/pdf/2603.06174v2#page=14 https://arxiv.org/pdf/2603.06174v2#page=15 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/Problems/inoue-2026-modular-collapse-conjecture.md#L57-L82 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/Problems/inoue-2026-modular-collapse-conjecture.md#L118-L121 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L111-L124 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/Blueprint/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.md#L19-L39\n\n格式以给定 Ateş 证据的实际提交及回执核对。其 request.json 与样例的 revision、sourceRevision、targetDigest、proposal、audit 逐字段相同，提交返回 HTTP 200，审查坐标回读为 submitted，披露回执记录 accepted。剔除 agentDisclosure 的请求规范 JSON SHA-256 为 405dded0adc81f81c1a797872f40687ef5bed97524be42d0b475f2a70ddb5584，与回执 requestDigest 相符。此件沿用相同的 review_scope、双语纯文字 reading、逐字配对 clauses、supported 审计和逐条 matches 结构。",
+  "source_digest": "9e3ea03be3146d2ad8407ec96a8f7bae9ce1d22d93641e32cbfd7dedcc4aab95",
+  "target_id": "proposition"
+}

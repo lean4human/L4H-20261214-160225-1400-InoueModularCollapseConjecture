@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The space $Q$ is locally compact and Hausdorff. Its multiplication is continuous",
+      "id": "topological-carrier-and-multiplication",
+      "lean_fragment": "  ∀ (Q : Type) [TopologicalSpace Q] [T2Space Q] [LocallyCompactSpace Q]\n    [MeasurableSpace Q] [BorelSpace Q] (mul : Q → Q → Q),\n    Continuous (fun p : Q × Q => mul p.1 p.2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its multiplication is continuous, and for every $a,b\\in Q$ the equations $ax=b$ and $ya=b$ have unique solutions that depend continuously on $(a,b)$.",
+      "id": "continuous-left-division",
+      "lean_fragment": "    (∃ leftDivide : Q → Q → Q,\n      Continuous (fun p : Q × Q => leftDivide p.1 p.2) ∧\n        (∀ a b, mul a (leftDivide a b) = b) ∧\n        (∀ a b, leftDivide a (mul a b) = b)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its multiplication is continuous, and for every $a,b\\in Q$ the equations $ax=b$ and $ya=b$ have unique solutions that depend continuously on $(a,b)$.",
+      "id": "continuous-right-division",
+      "lean_fragment": "    (∃ rightDivide : Q → Q → Q,\n      Continuous (fun p : Q × Q => rightDivide p.1 p.2) ∧\n        (∀ a b, mul (rightDivide a b) a = b) ∧\n        (∀ a b, rightDivide a (mul b a) = b)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all $x,y,z\\in Q$, the Moufang-type identity $((xy)z)y=x(y(zy))$ holds.",
+      "id": "moufang-n1",
+      "lean_fragment": "    (∀ x y z, mul (mul (mul x y) z) y = mul x (mul y (mul z y))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The measure $\\mu$ is regular on the Borel sets of $Q$.",
+      "id": "regular-borel-measure",
+      "lean_fragment": "    ∀ (μ : MeasureTheory.Measure Q), μ.Regular →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The function $j\\colon Q\\to\\mathbb{R}_{>0}$",
+      "id": "positive-left-scalar",
+      "lean_fragment": "      ∀ (j : Q → ℝ), (∀ a, 0 < j a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $L_a(x)=ax$. The function $j\\colon Q\\to\\mathbb{R}_{>0}$ satisfies $(L_a)_*\\mu=j(a)\\mu$ for every $a\\in Q$.",
+      "id": "left-pushforward-scaling",
+      "lean_fragment": "        (∀ a, MeasureTheory.Measure.map (mul a) μ = ENNReal.ofReal (j a) • μ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the left modular cocycle be trivial, that is, must $j(a)=1$ for every $a\\in Q$?",
+      "id": "pointwise-collapse",
+      "lean_fragment": "        ∀ a, j a = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4fdc19d072cc27b3538c32bf98c8edd1dd266a5d",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition asks for scalar one at every left translation of a given regular Borel measure with positive scaling factors. The accompanying refutation assigns each integer a mass given by two raised to that integer. Translation by one scales this measure by one half.",
+      "credit": "Takao Inoué posed the conjecture and computed right-translation scaling for left Haar measure on the affine group. The Trureturing dossier derives a left-translation counterexample by inversion. Trureturing formalized the weighted-integer counterexample in Lean.",
+      "motivation": "Inoué asks whether the Moufang-type identity connected with Kunen’s theorem forces a measure that scales under left translations to be invariant under them.",
+      "statement": "Let $Q$, $\\mu$ and $j$ satisfy the assumptions below. Must the left modular cocycle be trivial, that is, must $j(a)=1$ for every $a\\in Q$?",
+      "title": "Inoué’s Modular Collapse Conjecture"
+    },
+    "zh": {
+      "contribution": "登记命题要求给定的正则博雷尔测度在每次左平移下的正比例因子都等于一。配套否证给每个整数赋予以二为底、以该整数为指数的幂作为质量。平移一使测度缩为原来的一半。",
+      "credit": "Takao Inoué 提出猜想，并计算仿射群左哈尔测度在右平移下的比例。Trureturing 题目档案用求逆从该计算导出左平移反例。Trureturing 另用离散整数上的加权测度给出 Lean 否证。",
+      "motivation": "Inoué 希望从测度论理解 Kunen 定理所涉及的穆方型恒等式。他询问这条恒等式能否迫使在左平移下按比例变化的测度保持不变。",
+      "statement": "设 $Q$、$\\mu$ 和 $j$ 满足下列假设。左模余循环一定平凡吗？即对每个 $a\\in Q$，是否都有 $j(a)=1$？",
+      "title": "Inoué 的模余循环坍缩猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-160225-1400-InoueModularCollapseConjecture",
+  "review_scope": {
+    "boundary_cases": "定义 4 与目标的字面陈述容许零测度。离散整数上的见证非零，在单点上质量有限而总质量无穷。若总质量严格在零与无穷之间，推前律作用于全空间便给出比例一。Type 内的整数见证也否定任意宇宙版本的数学全称断言。",
+    "correspondence": {
+      "conclusion": "对给定比例函数的每一点 a，j(a)=1。这对应原文 j ≡ 1。冻结 Target 保持猜想的正向表述，固定 Solution 的 wishpool_disproof 是其否命题。https://arxiv.org/pdf/2603.06174v2#page=16 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L49-L56",
+      "correspondence": "冻结 Target 展开固定 Trureturing claim 的三个拓扑拟群字段及 MoufangN1，保留同样的量词顺序、推前方向和逐点结论。实值函数的逐点正性对应正实数值域。源文第 15 节概括了双侧研究框架，猜想处的拟不变测度在此按定义 4 展开，且整数反例满足定义 5 的双侧律。https://arxiv.org/pdf/2603.06174v2#page=7 https://arxiv.org/pdf/2603.06174v2#page=8 https://arxiv.org/pdf/2603.06174v2#page=16 https://arxiv.org/pdf/2603.06174v2#page=20 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L32-L56",
+      "definitions": "第 2 节定义 1、2 给出唯一左右除法及拓扑连续性。第 3 节给出 (N1)。第 4 节定义 4 及其后续公式给出左平移的正实标量与推前。冻结目标用两个连续除法及各自两条逆律、同一括号等式和 BorelSpace 上的 Regular 测度实现这些定义。https://arxiv.org/pdf/2603.06174v2#page=4 https://arxiv.org/pdf/2603.06174v2#page=5 https://arxiv.org/pdf/2603.06174v2#page=7 https://arxiv.org/pdf/2603.06174v2#page=8",
+      "hypotheses": "先固定局部紧 Hausdorff 载体、博雷尔结构和运算。乘法及两种除法联合连续，所有三元组满足 (N1)。再给定正则测度和逐点为正的实值函数，要求对每个左平移都成立同一个测度的比例律。https://arxiv.org/pdf/2603.06174v2#page=4 https://arxiv.org/pdf/2603.06174v2#page=5 https://arxiv.org/pdf/2603.06174v2#page=7 https://arxiv.org/pdf/2603.06174v2#page=16",
+      "reviewer": "site-review-BgB_xkBlL6y5t36caNlaAZ9larGJWYCNVBF8t3Z0DMg",
+      "scope": "审查对象是永久题号的冻结修订 1。逐字证据取自其 README 和 Target。数学论证依据固定论文及实施件静态核对，审查裁决针对题面、量词与归功的对应。",
+      "source_statement": "Takao Inoué，《Haar-Type Measures on Topological Quasigroups and Kunen’s Theorem》，arXiv:2603.06174v2，2026 年 3 月 11 日，第 11 节猜想 1，印刷页与 PDF 页均为第 16 页。冻结 README 第 5 行采用问句，题设在第 13 行。https://arxiv.org/pdf/2603.06174v2#page=1 https://arxiv.org/pdf/2603.06174v2#page=16"
+    },
+    "dependencies": "冻结目标导入 Mathlib。配套 Solution.lean 固定 Trureturing 提交 82465efc5ad5655e96e2ee1ba7371820d712fcba，调用 InoueModularCollapseRefutation.result。上游构造使用加权 Dirac 和、单点外延性与正则性定理。https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L74-L124",
+    "domains": "载体在 Lean 的 Type 中量化。乘除法是 Q 上的操作，j 取正实值，测度取非负扩展实数值。正则性允许总质量无穷。",
+    "nonvacuity": "离散整数以加法和减法实现全部代数拓扑前提。单点 n 的质量取 2ⁿ，则平移 a 的推前比例是 2^(−a)，平移一时为二分之一。它同时满足双侧比例和乘性。https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Analysis/MeasureTheory/InoueModularCollapseRefutation.lean#L58-L124",
+    "preparer": "site-publication-4fdc19d072cc27b3538c32bf98c8edd1dd266a5d",
+    "reviewer": "site-review-BgB_xkBlL6y5t36caNlaAZ9larGJWYCNVBF8t3Z0DMg",
+    "source_sha256": "9e3ea03be3146d2ad8407ec96a8f7bae9ce1d22d93641e32cbfd7dedcc4aab95",
+    "target_digest": "24d8bbc091833cf85f70c46070ff60092461491ea86d50d239d8de4e2c4c13f7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Takao Inoué"
+    ],
+    "locator": "Section Eleven, Conjecture One, page sixteen. The quasigroup, topology, Moufang identity and left quasi-invariance are specified on pages four, five and seven.",
+    "path": "README.md",
+    "prior_credit": "Takao Inoué proposed the conjecture and computed the affine group’s right-translation scaling in Section Nine. Inverting that Haar measure gives a left-translation counterexample. Trureturing formalized a counterexample using an exponentially weighted measure on the discrete integers.",
+    "revision": "4fdc19d072cc27b3538c32bf98c8edd1dd266a5d",
+    "sha256": "9e3ea03be3146d2ad8407ec96a8f7bae9ce1d22d93641e32cbfd7dedcc4aab95"
+  },
+  "source_digest": "9e3ea03be3146d2ad8407ec96a8f7bae9ce1d22d93641e32cbfd7dedcc4aab95",
+  "sources": {
+    "README.md": {
+      "sha256": "9e3ea03be3146d2ad8407ec96a8f7bae9ce1d22d93641e32cbfd7dedcc4aab95"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (Q : Type) [TopologicalSpace Q] [T2Space Q] [LocallyCompactSpace Q]\n    [MeasurableSpace Q] [BorelSpace Q] (mul : Q → Q → Q),\n    Continuous (fun p : Q × Q => mul p.1 p.2) →\n    (∃ leftDivide : Q → Q → Q,\n      Continuous (fun p : Q × Q => leftDivide p.1 p.2) ∧\n        (∀ a b, mul a (leftDivide a b) = b) ∧\n        (∀ a b, leftDivide a (mul a b) = b)) →\n    (∃ rightDivide : Q → Q → Q,\n      Continuous (fun p : Q × Q => rightDivide p.1 p.2) ∧\n        (∀ a b, mul (rightDivide a b) a = b) ∧\n        (∀ a b, rightDivide a (mul b a) = b)) →\n    (∀ x y z, mul (mul (mul x y) z) y = mul x (mul y (mul z y))) →\n    ∀ (μ : MeasureTheory.Measure Q), μ.Regular →\n      ∀ (j : Q → ℝ), (∀ a, 0 < j a) →\n        (∀ a, MeasureTheory.Measure.map (mul a) μ = ENNReal.ofReal (j a) • μ) →\n        ∀ a, j a = 1\n",
+    "state": "preparing",
+    "target_digest": "24d8bbc091833cf85f70c46070ff60092461491ea86d50d239d8de4e2c4c13f7"
+  },
+  "target_id": "proposition"
+}
