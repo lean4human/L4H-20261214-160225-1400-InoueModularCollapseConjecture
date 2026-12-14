@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-160225-1400-InoueModularCollapseConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "24d8bbc091833cf85f70c46070ff60092461491ea86d50d239d8de4e2c4c13f7",
+      "source": {
+        "revision": "4fdc19d072cc27b3538c32bf98c8edd1dd266a5d",
+        "path": "README.md",
+        "sha256": "9e3ea03be3146d2ad8407ec96a8f7bae9ce1d22d93641e32cbfd7dedcc4aab95",
+        "authors": [
+          "Takao Inoué"
+        ],
+        "locator": "Section Eleven, Conjecture One, page sixteen. The quasigroup, topology, Moufang identity and left quasi-invariance are specified on pages four, five and seven.",
+        "prior_credit": "Takao Inoué proposed the conjecture and computed the affine group’s right-translation scaling in Section Nine. Inverting that Haar measure gives a left-translation counterexample. Trureturing formalized a counterexample using an exponentially weighted measure on the discrete integers."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $Q$, $\\mu$ and $j$ satisfy the assumptions below. Must the left modular cocycle be trivial, that is, must $j(a)=1$ for every $a\\in Q$?",
+          "title": "Inoué’s Modular Collapse Conjecture",
+          "value": "This asks whether a Moufang-type identity forces a regular measure that scales under left translations to be invariant under them."
+        },
+        "zh": {
+          "statement": "设 $Q$、$\\mu$ 和 $j$ 满足下列假设。左模余循环一定平凡吗？即对每个 $a\\in Q$，是否都有 $j(a)=1$？",
+          "title": "Inoué 的模余循环坍缩猜想",
+          "value": "本题询问穆方型恒等式能否迫使在左平移下按比例变化的正则测度实际保持左平移不变。"
+        }
+      }
+    }
+  }
 }
